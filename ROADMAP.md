@@ -8,15 +8,15 @@ Markers:
 
 ## How this repo works
 
-- Each section below maps to a folder in this repo.
+- Each section below maps to a folder in this repo (zero-based numbering, e.g. `000. Java Fundamentals`).
 - Notes inside a folder are numbered `001.`, `002.`, ... in the order listed.
 - Practice code for a folder goes in a `practice/` subfolder inside it.
 - Tick a box only when you have written the note AND can explain the topic without looking.
-- When a new JDK ships (every March and September), add an entry to `02-modern-java/024` and update any note it affects.
+- When a new JDK ships (every March and September), add an entry to `001. Modern Java/024` and update any note it affects.
 
 ---
 
-## 01-java-fundamentals
+## 000. Java Fundamentals
 
 A quick pass through the basics. The aim is the pitfalls and the exact rules, not syntax you already use every day.
 
@@ -30,7 +30,7 @@ A quick pass through the basics. The aim is the pitfalls and the exact rules, no
 - [ ] 005. Primitive types, ranges, overflow, implicit vs explicit casting, floating-point precision
 - [ ] 006. Wrapper classes, autoboxing, `Integer` cache pitfalls, `NullPointerException` from unboxing
 - [ ] 007. Operators, precedence, integer division, `==` vs `equals`
-- [ ] 008. Loops, labeled `break`/`continue` (switch expressions are covered in 02)
+- [ ] 008. Loops, labeled `break`/`continue` (switch expressions are covered in 001)
 - [ ] 009. Arrays: declaration, multi-dimensional, `Arrays` utility class
 - [ ] 010. Methods: pass-by-value (even for references), varargs, overload resolution rules
 
@@ -82,7 +82,7 @@ A quick pass through the basics. The aim is the pitfalls and the exact rules, no
 - [ ] 045. Dynamic proxies: JDK `Proxy` vs class-based proxies (CGLIB, ByteBuddy)
 - [ ] 046. How frameworks (Spring, Hibernate) rely on this; why `@Transactional` on a self-invoked method does nothing
 
-**Practice (`01-java-fundamentals/practice`)**
+**Practice (`000. Java Fundamentals/practice`)**
 - [ ] CLI expense tracker (classes, collections, `java.time`, file persistence), built with Maven and tested with JUnit
 - [ ] Bank account model with custom exceptions and an immutable money type
 - [ ] Mini dependency-injection container using reflection and annotations
@@ -90,13 +90,13 @@ A quick pass through the basics. The aim is the pitfalls and the exact rules, no
 
 ---
 
-## 02-modern-java (Java 8 to 25)
+## 001. Modern Java (Java 8 to 25)
 
 ### 1. Functional style
 - [ ] 001. Lambdas and functional interfaces (`Function`, `Predicate`, `Supplier`, `Consumer`, `BiFunction`)
 - [ ] 002. Method references (four kinds)
 - [ ] 003. Streams API in depth: `map`, `filter`, `flatMap`, `reduce`, `collect`, laziness, short-circuiting
-- [ ] 004. Primitive streams; `parallelStream` and when not to use it (internals in 04)
+- [ ] 004. Primitive streams; `parallelStream` and when not to use it (internals in 003)
 - [ ] 005. Stream Gatherers: `Stream.gather`, built-in gatherers, writing your own `[24]`
 
 ### 2. Language features
@@ -112,7 +112,7 @@ A quick pass through the basics. The aim is the pitfalls and the exact rules, no
 - [ ] 015. Module import declarations (`import module java.base;`) `[25]`
 - [ ] 016. Markdown documentation comments (`///`) `[23]`
 
-### 3. Concurrency features (overview; depth in 04)
+### 3. Concurrency features (overview; depth in 003)
 - [ ] 017. Virtual threads: what they are and the thread-per-request model (21)
 - [ ] 018. Scoped values as a replacement for `ThreadLocal` `[25]`
 - [ ] 019. Structured concurrency: `StructuredTaskScope` `[preview]`
@@ -126,13 +126,13 @@ A quick pass through the basics. The aim is the pitfalls and the exact rules, no
 - [ ] 023. What changed between LTS releases: 8 -> 11 -> 17 -> 21 -> 25
 - [ ] 024. Release tracker: non-LTS releases after 25 (add an entry for each new release)
 
-**Practice (`02-modern-java/practice`)**
+**Practice (`001. Modern Java/practice`)**
 - [ ] Expression evaluator using sealed interfaces, records and pattern matching (no Visitor)
-- [ ] Rewrite the 01 expense tracker using records, streams, gatherers and switch patterns
+- [ ] Rewrite the 000 expense tracker using records, streams, gatherers and switch patterns
 
 ---
 
-## 03-collections
+## 002. Collections
 
 - [ ] 001. Collections framework overview and hierarchy
 - [ ] 002. `ArrayList` vs `LinkedList`, growth and complexity
@@ -148,13 +148,13 @@ A quick pass through the basics. The aim is the pitfalls and the exact rules, no
 - [ ] 012. Time complexity cheat sheet for every collection
 - [ ] 013. Choosing the right collection (decision guide)
 
-**Practice (`03-collections/practice`)**
+**Practice (`002. Collections/practice`)**
 - [ ] Implement an LRU cache two ways: with `LinkedHashMap`, then from scratch
 - [ ] Implement a simplified `HashMap` with resizing and compare it to the JDK version
 
 ---
 
-## 04-multithreading
+## 003. Multithreading
 
 Notes 001 to 026 already exist. Revisit them from the beginning, then continue from 027.
 Before writing each new note, check whether the old notes already cover it. If they do, update the old note instead and renumber the rest.
@@ -170,9 +170,9 @@ Before writing each new note, check whether the old notes already cover it. If t
 - [ ] 035. Virtual threads deep dive: carrier threads, pinning (no longer caused by `synchronized` since 24), when not to use them, pooling anti-patterns
 - [ ] 036. Structured concurrency and scoped values in practice `[preview]` / `[25]`
 - [ ] 037. Reading thread dumps; diagnosing deadlocks and thread starvation (`jstack`, `jcmd Thread.dump_to_file`)
-- [ ] 038. Testing concurrent code (see also 07-006)
+- [ ] 038. Testing concurrent code (see also `006. JUnit and Mockito/006`)
 
-**Practice (`04-multithreading/practice`)**
+**Practice (`003. Multithreading/practice`)**
 - [ ] Concurrent web crawler using virtual threads, `HttpClient` and structured concurrency
 - [ ] In-memory key-value store with TTL expiry, tested for thread safety
 - [ ] Rate limiter (token bucket) that is safe under contention
@@ -180,7 +180,7 @@ Before writing each new note, check whether the old notes already cover it. If t
 
 ---
 
-## 05-jvm-internals
+## 004. JVM Internals
 
 - [ ] 001. JVM architecture: class loader, runtime data areas, execution engine
 - [ ] 002. Bytecode and `javap`
@@ -196,14 +196,14 @@ Before writing each new note, check whether the old notes already cover it. If t
 - [ ] 012. Startup time: CDS, the AOT cache (Project Leyden) `[24]`/`[25]`, GraalVM native image (awareness)
 - [ ] 013. Modules (JPMS), `jlink`, `jpackage` (awareness)
 
-**Practice (`05-jvm-internals/practice`)**
+**Practice (`004. JVM Internals/practice`)**
 - [ ] Write a deliberate memory leak, capture a heap dump, and find the leak in Eclipse MAT
 - [ ] Profile a slow program with JFR and fix the hotspot
 - [ ] Benchmark two implementations with JMH and explain the result
 
 ---
 
-## 06-maven-gradle
+## 005. Maven and Gradle
 
 - [ ] 001. Maven: project layout, `pom.xml`, coordinates
 - [ ] 002. Dependency scopes, transitive dependencies, exclusions
@@ -220,7 +220,7 @@ Before writing each new note, check whether the old notes already cover it. If t
 
 ---
 
-## 07-junit-mockito
+## 006. JUnit and Mockito
 
 - [ ] 001. JUnit Jupiter: lifecycle, assertions, `@Nested`, `@ParameterizedTest`, extensions
 - [ ] 002. AssertJ fluent assertions
@@ -232,7 +232,7 @@ Before writing each new note, check whether the old notes already cover it. If t
 
 ---
 
-## 08-design-patterns-solid
+## 007. Design Patterns and SOLID
 
 - [ ] 001. SOLID principles with Java examples
 - [ ] 002. Creational: builder, factory, singleton (and its problems)
@@ -245,7 +245,7 @@ Before writing each new note, check whether the old notes already cover it. If t
 
 ---
 
-## 09-data-access-json
+## 008. Data Access and JSON
 
 The bridge to Spring Boot. Spring Data and `@Transactional` make much more sense once you have done this by hand.
 
@@ -268,14 +268,14 @@ The bridge to Spring Boot. Spring Data and `@Transactional` make much more sense
 
 Weeks assume a full-time study pace. Alongside a job, expect roughly 12 to 14 weeks.
 
-1. 06-maven-gradle (001 to 006) and 07-junit-mockito (001 to 003) first, so every practice project has a build and tests from day one (week 1)
-2. 01-java-fundamentals (weeks 1 to 2)
-3. 02-modern-java and 03-collections (weeks 3 to 4)
-4. Rest of 06 and 07 alongside the above (weeks 3 to 4)
-5. 04-multithreading (weeks 5 to 7)
-6. 05-jvm-internals (weeks 7 to 8)
-7. 09-data-access-json (week 9)
+1. 005. Maven and Gradle (001 to 006) and 006. JUnit and Mockito (001 to 003) first, so every practice project has a build and tests from day one (week 1)
+2. 000. Java Fundamentals (weeks 1 to 2)
+3. 001. Modern Java and 002. Collections (weeks 3 to 4)
+4. Rest of 005 and 006 alongside the above (weeks 3 to 4)
+5. 003. Multithreading (weeks 5 to 7)
+6. 004. JVM Internals (weeks 7 to 8)
+7. 008. Data Access and JSON (week 9)
 8. Capstone (week 10)
-9. 08-design-patterns-solid (ongoing; write a note whenever a pattern comes up in practice)
+9. 007. Design Patterns and SOLID (ongoing; write a note whenever a pattern comes up in practice)
 
 After this, move on to the `spring-boot-notes` repo.

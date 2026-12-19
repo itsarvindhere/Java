@@ -1,24 +1,45 @@
 # Java Roadmap
 
+A step-by-step roadmap for learning Java properly, from the fundamentals to multithreading, JVM internals and data access. It is for people who are new to Java but know basic programming (variables, conditions, loops), and for developers who already work with Java and want to revisit it or fill the gaps.
+
 Target: Java 25 (LTS). Everything here also works on Java 21 unless it is marked.
 
 Markers:
 - `[22]`, `[24]`, `[25]`: the feature is final only from that release onwards
 - `[preview]`: preview or incubator feature in JDK 25; needs `--enable-preview` and may change
 
-## How this repo works
+## How to use this roadmap
 
-- Each section below maps to a folder in this repo (zero-based numbering, e.g. `000. Java Fundamentals`).
-- Notes inside a folder are numbered `001.`, `002.`, ... in the order listed.
-- Practice code for a folder goes in a `practice/` subfolder inside it.
-- Tick a box only when you have written the note AND can explain the topic without looking.
-- When a new JDK ships (every March and September), add an entry to `001. Modern Java/024` and update any note it affects.
+- Pick a starting point from [Where to start](#where-to-start) below.
+- Each section maps to a folder in this repo with the same number, e.g. `000. Java Fundamentals`. Folders are added as the notes are written, so some topics do not have a note yet.
+- To track your own progress, fork the repo and tick the boxes in your copy. A good rule is to tick a box only when you can explain the topic without looking.
+- Do the practice projects. Reading alone is not enough.
+
+## Where to start
+
+### New to Java
+
+1. `000. Java Fundamentals`, in order. This is the base for everything else. Section 8 (reflection, annotations and proxies) can wait until later.
+2. `002. Collections` and `001. Modern Java` together, since collections and streams are used side by side.
+3. `005. Maven and Gradle` (001 to 006) and `006. JUnit and Mockito` (001 to 003), so your projects have a proper build and tests.
+4. `008. Data Access and JSON`.
+5. `003. Multithreading`, then `004. JVM Internals`.
+6. `007. Design Patterns and SOLID`, and then the capstone.
+
+### Already working with Java
+
+You do not have to read everything in order.
+
+1. Skim `000. Java Fundamentals` and stop at the pitfalls: wrapper caching, string pool, initialization order, `equals` and `hashCode`, type erasure.
+2. Go through `001. Modern Java` for anything newer than the version you use at work.
+3. Go deep where everyday work usually does not: `002. Collections` (internals), `003. Multithreading` and `004. JVM Internals`.
+4. Use the rest to fill gaps, and the practice projects to check yourself.
 
 ---
 
 ## 000. Java Fundamentals
 
-A quick pass through the basics. The aim is the pitfalls and the exact rules, not syntax you already use every day.
+The basics of the language, along with the exact rules and the pitfalls that catch even experienced developers.
 
 ### 1. Setup and tooling
 - [ ] 001. JDK vs JRE vs JVM; how `javac` and `java` work; launching single-file and multi-file source programs `[22]`
@@ -187,7 +208,7 @@ A quick pass through the basics. The aim is the pitfalls and the exact rules, no
 - [ ] 023. LTS Release History
   - what changed: 8 -> 11 -> 17 -> 21 -> 25
 - [ ] 024. Release Tracker
-  - non-LTS releases after 25 (add an entry for each new release)
+  - what each release after 25 adds
 
 **Practice (`001. Modern Java/practice`)**
 - [ ] Expression evaluator using sealed interfaces, records and pattern matching (no Visitor)
@@ -232,29 +253,65 @@ A quick pass through the basics. The aim is the pitfalls and the exact rules, no
 
 ## 003. Multithreading
 
-Notes 001 to 026 already exist. Revisit them from the beginning, then continue from 027.
-Before writing each new note, check whether the old notes already cover it. If they do, update the old note instead and renumber the rest.
+### 1. Thread basics
+- [ ] 001. Basic Concepts
+- [ ] 002. Overview
+- [ ] 003. Creating a Thread
+- [ ] 004. Thread using Lambda Expression
+- [ ] 005. Thread Lifecycle
+- [ ] 006. Thread Class Methods
 
-- [ ] 027. Thread Pools
-  - executor types, sizing, rejection policies, shutdown
-- [ ] 028. CompletableFuture in Depth
-  - composition, combining, error handling, custom executors
-- [ ] 029. Concurrent Collections
-  - `ConcurrentHashMap` internals, `CopyOnWriteArrayList`, `BlockingQueue` implementations
-- [ ] 030. Synchronizers
-  - `Semaphore`, `CountDownLatch`, `CyclicBarrier`, `Phaser`, `Exchanger`
-- [ ] 031. ThreadLocal
-  - inheritance, and leaks in thread pools
-- [ ] 032. Java Memory Model
+### 2. Synchronization and locks
+- [ ] 007. Synchronization
+- [ ] 008. Locks
+- [ ] 009. Explicit Locks
+- [ ] 010. Fairness of Locks
+- [ ] 011. Read Write Locks
+- [ ] 012. Deadlock
+- [ ] 013. Thread Communication
+- [ ] 014. Thread Safety
+
+### 3. Volatile and atomicity
+- [ ] 015. Volatile Keyword
+- [ ] 016. Atomicity
+- [ ] 017. Java Memory Model
   - happens-before, `volatile`, safe publication, `final` field semantics
-- [ ] 033. Atomics and CAS
+- [ ] 018. Atomics and CAS
   - `AtomicInteger`, `LongAdder`, `VarHandle`
-- [ ] 034. ForkJoin Framework
+- [ ] 019. ThreadLocal
+  - inheritance, and leaks in thread pools
+
+### 4. Executors and futures
+- [ ] 020. Thread Pooling
+- [ ] 021. Executors Framework
+- [ ] 022. The Problem without Executors Framework
+- [ ] 023. How Executors Framework helps
+- [ ] 024. Future
+- [ ] 025. Runnable vs Callable
+- [ ] 026. Scheduled Executor Service
+- [ ] 027. Completable Future
+- [ ] 028. Thread Pools
+  - executor types, sizing, rejection policies, shutdown
+- [ ] 029. CompletableFuture in Depth
+  - composition, combining, error handling, custom executors
+- [ ] 030. ForkJoin Framework
   - work stealing, parallel streams in depth
+
+### 5. Synchronizers and concurrent collections
+- [ ] 031. CountdownLatch
+- [ ] 032. Cyclic Barrier
+- [ ] 033. Synchronizers
+  - `Semaphore`, `CountDownLatch`, `CyclicBarrier`, `Phaser`, `Exchanger`
+- [ ] 034. Concurrent Collections
+  - `ConcurrentHashMap` internals, `CopyOnWriteArrayList`, `BlockingQueue` implementations
+
+### 6. Virtual threads and structured concurrency
 - [ ] 035. Virtual Threads Deep Dive
   - carrier threads, pinning (no longer caused by `synchronized` since 24), when not to use them, pooling anti-patterns
 - [ ] 036. Structured Concurrency and Scoped Values `[preview]` / `[25]`
   - in practice
+
+### 7. Debugging and testing
 - [ ] 037. Thread Dumps
   - diagnosing deadlocks and thread starvation (`jstack`, `jcmd Thread.dump_to_file`)
 - [ ] 038. Testing Concurrent Code
@@ -372,7 +429,7 @@ Before writing each new note, check whether the old notes already cover it. If t
 
 ## 008. Data Access and JSON
 
-The bridge to Spring Boot. Spring Data and `@Transactional` make much more sense once you have done this by hand.
+How Java applications talk to databases and exchange data. Frameworks like Spring Boot make much more sense once you have done this by hand.
 
 - [ ] 001. JDBC Basics
   - `DriverManager`, `Connection`, `PreparedStatement`, `ResultSet`, SQL injection
@@ -390,22 +447,10 @@ The bridge to Spring Boot. Spring Data and `@Transactional` make much more sense
 ## Capstone
 
 - [ ] A small REST-style service in plain Java: JDK `HttpServer` or a minimal library, JDBC with HikariCP, Jackson, virtual threads, JUnit + Testcontainers, and a Maven multi-module build
-- [ ] Rebuild the same service in Spring Boot as the first project in the `spring-boot-notes` repo, and write a note comparing the two
+- [ ] Optional: rebuild the same service in Spring Boot and compare the two
 
 ---
 
-## Suggested order
+## What next
 
-Weeks assume a full-time study pace. Alongside a job, expect roughly 12 to 14 weeks.
-
-1. 005. Maven and Gradle (001 to 006) and 006. JUnit and Mockito (001 to 003) first, so every practice project has a build and tests from day one (week 1)
-2. 000. Java Fundamentals (weeks 1 to 2)
-3. 001. Modern Java and 002. Collections (weeks 3 to 4)
-4. Rest of 005 and 006 alongside the above (weeks 3 to 4)
-5. 003. Multithreading (weeks 5 to 7)
-6. 004. JVM Internals (weeks 7 to 8)
-7. 008. Data Access and JSON (week 9)
-8. Capstone (week 10)
-9. 007. Design Patterns and SOLID (ongoing; write a note whenever a pattern comes up in practice)
-
-After this, move on to the `spring-boot-notes` repo.
+After this, you are ready for a framework. Spring Boot is the most common next step.

@@ -1,10 +1,17 @@
 # Java Notes
 
-My personal notes for learning Java in depth, from the fundamentals to multithreading, JVM internals and beyond.
+Notes and a roadmap for learning Java in depth, from the fundamentals to multithreading, JVM internals and beyond.
 
 The notes are written in plain English. Most of them start with a problem, build up to the solution with small code examples, and end with the common mistakes and a quick summary.
 
 They target **Java 25 (LTS)**.
+
+## Who is this for?
+
+- **You are new to Java, but know basic programming** (variables, conditions, loops). Start with the fundamentals and follow the notes in order.
+- **You already work with Java.** Use the notes to revisit a topic, understand why something works the way it does, or catch up on newer features.
+
+The [Roadmap](ROADMAP.md#where-to-start) has a suggested path for both.
 
 ## What's inside
 
@@ -38,7 +45,9 @@ The full list of topics, including the ones still to be written, is in the [Road
 
 ## How to read the notes
 
-Folders and notes are numbered, so just follow them in order. Each note covers one topic, so you can also jump straight to the one you need.
+Folders and notes are numbered, so you can follow them in order. Each note covers one topic, so you can also jump straight to the one you need.
+
+To track your own progress, fork this repo and tick off the topics in the roadmap as you go.
 
 ## Running the examples
 

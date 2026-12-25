@@ -108,39 +108,41 @@ The basics of the language, along with the exact rules and the pitfalls that cat
 ### 6. Generics
 - [ ] 031. Generics Basics
   - generic classes, methods, interfaces
-- [ ] 032. Bounded Types and Wildcards
+- [ ] 032. Bounded Types
+  - `T extends X`, multiple bounds
+- [ ] 033. Wildcards
   - PECS (producer extends, consumer super)
-- [ ] 033. Type Erasure
+- [ ] 034. Type Erasure
   - and its consequences
-- [ ] 034. Generics Pitfalls
+- [ ] 035. Generics Pitfalls
   - arrays, raw types, heap pollution, `@SafeVarargs`
 
 ### 7. Core APIs
-- [ ] 035. Date and Time API
+- [ ] 036. Date and Time API
   - `java.time`: `LocalDate`, `Instant`, `ZonedDateTime`, `Duration`, `Clock`, formatting
-- [ ] 036. Optional
+- [ ] 037. Optional
   - done right, and where not to use it
-- [ ] 037. Math, BigDecimal and Random
+- [ ] 038. Math, BigDecimal and Random
   - `Math`, `BigInteger`, `BigDecimal` (money), `Random`, `RandomGenerator` (17), `SecureRandom`
-- [ ] 038. File I/O with NIO
+- [ ] 039. File I/O with NIO
   - `java.nio.file`: `Path`, `Files`, reading, writing, walking directories
-- [ ] 039. I/O Streams
+- [ ] 040. I/O Streams
   - byte and char streams (`InputStream`, `Reader`), buffering; Java serialization as legacy and a security risk
-- [ ] 040. HTTP Client
+- [ ] 041. HTTP Client
   - `java.net.http.HttpClient`: sync, async, timeouts
-- [ ] 041. Properties and Environment Variables
+- [ ] 042. Properties and Environment Variables
   - system properties, `Properties`, `Runtime`
-- [ ] 042. Logging
+- [ ] 043. Logging
   - `java.util.logging`, `System.Logger`, SLF4J + Logback
 
 ### 8. Reflection, annotations and proxies
-- [ ] 043. Annotations
+- [ ] 044. Annotations
   - built-in, custom, retention, targets
-- [ ] 044. Reflection API
+- [ ] 045. Reflection API
   - classes, methods, fields, invoking, `setAccessible`, limits under the module system
-- [ ] 045. Dynamic Proxies
+- [ ] 046. Dynamic Proxies
   - JDK `Proxy` vs class-based proxies (CGLIB, ByteBuddy)
-- [ ] 046. How Frameworks Use Reflection
+- [ ] 047. How Frameworks Use Reflection
   - Spring, Hibernate; why `@Transactional` on a self-invoked method does nothing
 
 **Practice (`000. Java Fundamentals/practice`)**
